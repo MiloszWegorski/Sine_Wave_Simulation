@@ -115,7 +115,6 @@ def build_model_erank(*, components, base_components, freq, scheme, N_limit, M_l
                            normalize=normalize)
 
     erank = get_effective_rank(S=S)
-    print(f'{erank=}')
 
     #truncate N worst components
 
@@ -169,7 +168,6 @@ def build_model_erank(*, components, base_components, freq, scheme, N_limit, M_l
 
     counter = 0
 
-    print(f'{num_comps_to_truncate=}')
 
     deleted_comp_indexes = []
 
@@ -177,7 +175,6 @@ def build_model_erank(*, components, base_components, freq, scheme, N_limit, M_l
         if index_max_component not in protected_indexes:
             if counter == num_comps_to_truncate:
                 break
-            print(f'{index_max_component=}')
             if index_max_component not in deleted_comp_indexes:
                 deleted_comp_indexes.append(index_max_component)
                 max_model.pop(index_max_component)
